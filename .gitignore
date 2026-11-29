@@ -31,3 +31,6 @@ config/hypr/hypridle.conf
 config/misc/puddletag/combos
 config/misc/puddletag/puddletag.log
 config/misc/puddletag/windowsizes
+
+########### zellij ###########
+config/zellij/*.bak

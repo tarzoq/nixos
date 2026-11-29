@@ -1,0 +1,127 @@
+// Plugin aliases - can be used to change the implementation of Zellij
+plugins {
+    about location="zellij:about"
+    compact-bar location="zellij:bars" {
+        role "compact-bar"
+    }
+    configuration location="zellij:configuration"
+    context-menu location="zellij:context-menu"
+    filepicker location="zellij:strider" {
+        cwd "/"
+    }
+    plugin-manager location="zellij:plugin-manager"
+    prompt location="zellij:prompt"
+    session-manager location="zellij:session-manager"
+    status-bar location="zellij:bars" {
+        role "status-bar"
+    }
+    strider location="zellij:strider"
+    tab-bar location="zellij:bars" {
+        role "tab-bar"
+    }
+    welcome-screen location="zellij:session-manager" {
+        welcome_screen true
+    }
+}
+
+// Plugins to load in the background when a new session starts
+load_plugins {
+    zellij:bars {
+        role "link"
+    }
+}
+web_client {
+    font "monospace"
+}
+ 
+simplified_ui true
+theme "ansi"
+default_mode "locked"
+show_startup_tips false
+ 
+// A command to run (will be wrapped with sh -c and provided the RESURRECT_COMMAND env variable) 
+// after Zellij attempts to discover a command inside a pane when resurrecting sessions, the STDOUT
+// of this command will be used instead of the discovered RESURRECT_COMMAND
+// can be useful for removing wrappers around commands
+// Note: be sure to escape backslashes and similar characters properly
+// post_command_discovery_hook "echo $RESURRECT_COMMAND | sed <your_regex_here>"
+
+// Number of background threads used by `zellij attach <url>` when it connects
+// from a terminal to a session on another machine. One set of threads is made
+// for that program, not one per client. The web server, browser clients and
+// local sessions are not affected.
+//
+// Most of the work runs on the program's main thread, so these threads are
+// usually idle. Lower it only to save resources on a very small machine.
+// Set to 0 to use the number of (physical) CPU cores.
+// client_async_worker_tasks 4
+ 
+// Whether to let programs running inside panes read the paste buffer
+// (clipboard) with the OSC 52 escape sequence. When enabled, any program
+// in any pane - including one running on a remote machine over SSH - can
+// read the clipboard without the user being asked.
+// Default: false
+// dangerously_enable_paste_buffer_read false
+ 
+// Which bars a new session starts with hidden
+// Options:
+//   - "none" (Default)
+//   - "all"
+//   - one or more bar names, eg. "tab-bar" "status-bar"
+// 
+// bars_hidden_on_start "none"
+ 
+// Whether to briefly show what was hidden and how to show it again when bars are hidden
+// default is true
+// hidden_bars_notification false
+ 
+// Whether to show the current mode's keys in a corner while the bar that would show them is hidden
+// default is true
+// mode_hints_when_bars_hidden false
+
+//dumped default keybinds with the following:
+//zellij setup --dump-keybinds default
+keybinds preset="unlock-first" unlock="Ctrl space"{
+    normal {
+        bind "c" { NewTab; SwitchToMode "Locked"; }
+        bind "x" { CloseFocus; SwitchToMode "Locked"; }
+        bind "\"" { NewPane "down"; SwitchToMode "Locked"; }
+        bind "%" { NewPane "right"; SwitchToMode "Locked"; }
+    }
+    locked {
+        bind "Alt 1" { GoToTab 1; }
+        bind "Alt 2" { GoToTab 2; }
+        bind "Alt 3" { GoToTab 3; }
+        bind "Alt 4" { GoToTab 4; }
+        bind "Alt 5" { GoToTab 5; }
+        bind "Alt 6" { GoToTab 6; }
+        bind "Alt 7" { GoToTab 7; }
+        bind "Alt 8" { GoToTab 8; }
+        bind "Alt 9" { GoToTab 9; }
+        bind "Ctrl b" { SwitchToMode "tmux"; }
+    }
+    //Note! The tmux plugin only shows the available options in the status if the following options include SwitchToMode "Normal". I don't want normal mode, so they won't up. They do however still work.
+    tmux { //added from default dump command
+        bind "[" { SwitchToMode "Scroll"; }
+        bind "Ctrl b" { Write 2; SwitchToMode "Locked"; }
+        bind "\"" { NewPane "Down"; SwitchToMode "Locked"; }
+        bind "%" { NewPane "Right"; SwitchToMode "Locked"; }
+        bind "z" { ToggleFocusFullscreen; SwitchToMode "Locked"; }
+        bind "c" { NewTab; SwitchToMode "Locked"; }
+        bind "," { SwitchToMode "RenameTab"; }
+        bind "p" { GoToPreviousTab; SwitchToMode "Locked"; }
+        bind "n" { GoToNextTab; SwitchToMode "Locked"; }
+        bind "Left" { MoveFocus "Left"; SwitchToMode "Locked"; }
+        bind "Right" { MoveFocus "Right"; SwitchToMode "Locked"; }
+        bind "Down" { MoveFocus "Down"; SwitchToMode "Locked"; }
+        bind "Up" { MoveFocus "Up"; SwitchToMode "Locked"; }
+        bind "h" { MoveFocus "Left"; SwitchToMode "Locked"; }
+        bind "l" { MoveFocus "Right"; SwitchToMode "Locked"; }
+        bind "j" { MoveFocus "Down"; SwitchToMode "Locked"; }
+        bind "k" { MoveFocus "Up"; SwitchToMode "Locked"; }
+        bind "o" { FocusNextPane; }
+        bind "d" { Detach; }
+        bind "Space" { NextSwapLayout; }
+        bind "x" { CloseFocus; SwitchToMode "Normal"; }
+    }
+}

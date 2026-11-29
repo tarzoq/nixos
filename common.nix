@@ -21,6 +21,7 @@
     ./modules/vicinae.nix
     ./modules/programs/recording.nix
     ./modules/programs/tmux.nix
+    ./modules/programs/zellij.nix
   ];
 
   environment.sessionVariables = {
