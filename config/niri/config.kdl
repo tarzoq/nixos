@@ -87,7 +87,7 @@ animations {
 // Settings that influence how windows are positioned and sized.
 layout {
     // Set gaps around windows in logical pixels.
-    gaps 10 //default 16
+    gaps 6 //default 16
 
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
