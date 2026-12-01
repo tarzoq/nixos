@@ -72,6 +72,13 @@ keybinds preset="unlock-first" unlock="Ctrl space"{
         bind "9" { GoToTab 9; SwitchToMode "Locked"; }
     }
     locked {
+	//override default movefocusortab behavior
+        bind "Alt left" { MoveFocus "left"; }
+        bind "Alt right" { MoveFocus "right"; }
+        bind "Alt h" { MoveFocus "left"; }
+        bind "Alt l" { MoveFocus "right"; }
+        bind "Alt p" { GoToPreviousTab; SwitchToMode "Locked"; }
+        bind "Alt n" { GoToNextTab; SwitchToMode "Locked"; }
         bind "Alt 1" { GoToTab 1; }
         bind "Alt 2" { GoToTab 2; }
         bind "Alt 3" { GoToTab 3; }
