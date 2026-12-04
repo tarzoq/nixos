@@ -1,7 +1,7 @@
 rec {
   system = {
     hostname = ""; #must be the same as your file in hosts/
-    stateVersion = ""; #for example 25.11
+    stateVersion = ""; #for example 25.11 (must remain being the version from install)
   };
 
   user = {

@@ -17,6 +17,7 @@
     ];
   modules.autostart.entries = ''
     steam
+    flatpak run --branch=stable --arch=x86_64 --command=lutris --file-forwarding net.lutris.Lutris
     thunderbird
     discord
     spotify
