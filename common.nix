@@ -311,11 +311,13 @@
     unzip
     powertop #power draw statistics > https://youtu.be/GG4RzUBoLFs
     #(python3.withPackages (p: [ p.requests ])) #https://discourse.nixos.org/t/most-straightforward-way-to-install-python/67506/3
-    nvtopPackages.full #graphics card task monitor, also works with .amd and .nvidia
+    nvtop #graphics card task monitor
     gnome-firmware #frontend for fwupd
     ############### SOFTWARE (tools) #########################
     dupeguru #GUI duplicate file finder
     gparted-full
+    smartmontools #smartctl etc.
+    #gsmartcontrol = recovery.nix
     qdirstat #gui disk usage analyzer, similar to Wiztree
     qdiskinfo #disk health visualizer/CrystalDiskInfo alternative
     constrict #video compressor

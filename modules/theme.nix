@@ -21,6 +21,7 @@ in
 
     stylix = {
       enable = true;
+      enableReleaseChecks = false; #disable mismatched version warning, I'm pulling both from unstable and using nixpkgs.follows anyways
       autoEnable = false;
       polarity = "dark";
       base16Scheme = "${pkgs.base16-schemes}/share/themes/hardhacker.yaml"; #https://tinted-theming.github.io/tinted-gallery/
