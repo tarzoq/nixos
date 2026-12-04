@@ -37,8 +37,9 @@ in {
     services.xserver.videoDrivers = [ "nvidia" ];
     hardware.nvidia = {
       open = true;
+      branch = "latest"; #one step under bleeding edge
+      #package = config.boot.kernelPackages.nvidiaPackages.beta; #stuck on old version
       modesetting.enable = true; #required for wayland
-      package = config.boot.kernelPackages.nvidiaPackages.beta;
       powerManagement.enable = true; #attempt to fix problem with suspend
       nvidiaSettings = true;
       prime = {
