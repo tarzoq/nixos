@@ -5,6 +5,10 @@
     packages = [
       "net.lutris.Lutris"
     ];
+    update.auto = {
+      enable = true;
+      onCalendar = "daily"; #previously set to weekly, but this proved to be more unreliable
+    };
   };
 
   #https://github.com/gmodena/nix-flatpak
@@ -22,10 +26,5 @@
         GTK_THEME = "Adwaita:dark";
       };
     };
-  };
-
-  services.flatpak.update.auto = {
-    enable = true;
-    onCalendar = "weekly";
   };
 }
