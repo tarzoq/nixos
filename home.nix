@@ -178,6 +178,7 @@ in
       # Directories / File Transfers
       #"inode/directory" = "org.gnome.Nautilus.desktop";
       "x-scheme-handler/ftp" = "brave-browser.desktop";
+      "x-scheme-handler/msteams" = "teams-for-linux.desktop";
       
       # Images
       "image/jpeg" = "org.nomacs.ImageLounge.desktop";

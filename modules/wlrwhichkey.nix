@@ -75,7 +75,7 @@ in {
             };
             "t" = {
               desc = "Join meeting URL from Clipboard (teams-for-linux)";
-              cmd = "teams-for-linux --url $(wl-paste | tr -d '\n') || notify-send 'teams-for-linux' 'Something went wrong...'";
+              cmd = "teams-for-linux $(wl-paste | tr -d '\n' | sed 's/^https:\\/\\//msteams:\\/\\//g') || notify-send 'teams-for-linux' 'Something went wrong...'"; # replace https:// with msteams://
             };
             "n" = {
               desc = "Shutdown Options";
