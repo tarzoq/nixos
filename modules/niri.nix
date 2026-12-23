@@ -16,5 +16,6 @@
     xwayland-satellite
     #xdg-desktop-portal-gtk #troubleshoot audacity gtk scaling issue
     wl-mirror
+    nirimon #tuigraphically configure monitor layouts and resolutions
   ];
 }
