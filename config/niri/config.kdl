@@ -124,26 +124,29 @@ layout {
     focus-ring {
         // off
         width 3 //default 4
-        // Color of the ring on the active monitor.
-        //active-color "#7fc8ff"
-        // Color of the ring on inactive monitors.
-        //inactive-color "#505050"
-        inactive-color "#7fc87f"
-
-	//gradients
-        active-gradient from="#e5989b" to="#ffb4a2" angle=45 relative-to="workspace-view" in="oklch longer hue"
-        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+        active-gradient from="#74c0d7" to="#7ed57e" angle=45 relative-to="workspace-view" in="oklch longer hue"
+        inactive-gradient from="#7ed57e89" to="#74c0d785" angle=45 relative-to="workspace-view" in="oklch longer hue"
     }
 
-    // You can also add a border. It's similar to the focus ring, but always visible.
+    //similar to the focus ring, but always visible
     border {
 	off
         width 3
         active-color "#ffc87f"
 	inactive-color "#505050"
 
-        // Color of the border around windows that request your attention.
         urgent-color "#9b0000"
+    }
+
+    tab-indicator { //https://github.com/niri-wm/niri/wiki/Configuration:-Layout#tab-indicator
+        place-within-column
+        gap 7
+	width 7
+	length total-proportion=0.3
+	gaps-between-tabs 4
+	corner-radius 5
+        active-color "#20deec"
+        inactive-color "#20deec5a"
     }
 
     // You can enable drop shadows for windows.
@@ -310,11 +313,6 @@ window-rule {
     shadow {
         color "#7d0d2d70"
     }
-
-    tab-indicator {
-        active-color "#f38ba8"
-        inactive-color "#7d0d2d"
-    }
 }
 
 ///////////// maximize window class /////////////
@@ -339,11 +337,6 @@ window-rule {
     }
     shadow {
         color "#7d0d2d70"
-    }
-
-    tab-indicator {
-        active-color "#f38ba8"
-        inactive-color "#7d0d2d"
     }
 }
 
@@ -643,8 +636,7 @@ binds {
     // Move the focused window between the floating and the tiling layout.
     Mod+V { toggle-window-floating; }
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
-    // Toggle vertically tabbed column display mode.
-    Mod+Alt+V { toggle-column-tabbed-display; } ///////////////////////////////////////////////////////////// <--------------
+    Mod+A { toggle-column-tabbed-display; }
 
     Super+Mod5+Shift+S { screenshot; }
     Super+Mod5+Shift+W { screenshot-window; }
