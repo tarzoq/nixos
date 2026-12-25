@@ -1,5 +1,6 @@
 { config, pkgs, vars, ... }:
 {
+  ########### Brave #############
   programs.chromium = {
     enable = true;
     homepageLocation = "${vars.misc.browserHomepage}";
@@ -49,4 +50,22 @@
   #    "--enable-zero-copy"
   #  });
   #}
+  ########### Brave #############
+
+  ########### Firefox ############
+  #https://wiki.nixos.org/wiki/Firefox/en
+  environment.sessionVariables.MOZ_USE_XINPUT2 = "1"; #Enable xinput2 to improve touchscreen support and enable additional touchpad gestures and smooth scrolling.
+  programs.firefox = {
+    enable = true;
+    languagePacks = [ "en-US" ];
+
+    preferences = {
+      "privacy.resistFingerprinting"  = true;
+    };
+
+    policies = {
+      DisableTelemetry = true;
+    };
+  };
+  ########### Firefox ############
 }
