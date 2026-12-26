@@ -323,6 +323,17 @@ window-rule {
 }
 ///////////// maximize window class /////////////
 
+///////////// fullscreen window class /////////////
+window-rule {
+    match app-id=r#"^class.fullscreen"#
+    match app-id=r#"^brave-maps\.google\.com"#
+    match app-id=r#"^brave-earth\.google\.com"#
+
+    open-maximized true
+    open-fullscreen true
+}
+///////////// fullscreen window class /////////////
+
 ///////// secretive border /////////////
 window-rule {
     match app-id=r#"^class.secretive"#
