@@ -10,6 +10,7 @@
     ./modules/polkit.nix
     ./modules/programs/tailscale.nix
     ./modules/programs/browsers.nix
+    ./modules/programs/recovery.nix
     ./modules/programs/virtualbox.nix
     ./modules/programs/nemo.nix
     ./modules/programs/obsidian.nix

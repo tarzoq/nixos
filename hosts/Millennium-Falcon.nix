@@ -10,7 +10,6 @@
       ../modules/programs/gaming.nix
       ../modules/programs/ai.nix
       ../modules/programs/transcode.nix
-      ../modules/programs/recovery.nix
       ../config/misc/vopono.nix
       ../config/misc/webapps.nix
       ../config/misc/syncthing.nix
