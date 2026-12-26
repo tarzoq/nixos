@@ -104,6 +104,10 @@ in {
             };
           })}"; }
           ${MOD}+Y { spawn-sh "${lib.getExe (centerMenu {
+            "y" = {
+              desc = "nixos-unstable (GitHub Branch";
+              cmd = "xdg-open https://github.com/NixOS/nixpkgs/tree/nixos-unstable";
+            };
             "w" = {
               desc = "Wiki (NixOS)";
               cmd = "xdg-open https://search.nixos.org/packages";
