@@ -9,7 +9,6 @@ in
     ./home/kanshi.nix
     ./home/rclone.nix
     ./home/dconf.nix
-    ./home/exec-desktop.nix
     ./config/misc/bookmarks.nix
   ];
 
@@ -65,10 +64,6 @@ in
   };
   xdg.configFile."Proton/VPN" = {
     source = config.lib.file.mkOutOfStoreSymlink "${vars.user.home}/nixos/config/misc/protonvpn";
-    recursive = true;
-  };
-  xdg.configFile."puddletag" = {
-    source = config.lib.file.mkOutOfStoreSymlink "${vars.user.home}/nixos/config/misc/puddletag";
     recursive = true;
   };
 

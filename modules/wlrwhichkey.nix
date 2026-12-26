@@ -59,7 +59,7 @@ in {
             };
             "d" = {
               desc = "Disk Management (gparted)";
-              cmd = "gparted";
+              cmd = "gparted-sudo";
             };
             "h" = {
               desc = "Firmware Manager (gnome-firmware)";

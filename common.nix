@@ -7,6 +7,7 @@
     ./modules/niri-imports.nix
     ./modules/idle.nix
     ./modules/noctalia.nix
+    ./modules/polkit.nix
     ./modules/programs/tailscale.nix
     ./modules/programs/browsers.nix
     ./modules/programs/virtualbox.nix
@@ -14,6 +15,7 @@
     ./modules/programs/obsidian.nix
     ./modules/programs/flatpak.nix
     ./modules/programs/emacs.nix
+    ./modules/programs/puddletag.nix
     ./modules/niri/outputscale.nix
     ./modules/cursor.nix
     ./modules/theme.nix
@@ -22,6 +24,7 @@
     ./modules/programs/recording.nix
     ./modules/programs/tmux.nix
     ./modules/programs/zellij.nix
+    ./modules/programs/networking.nix
   ];
 
   environment.sessionVariables = {
@@ -171,9 +174,6 @@
   #  })
   #];
 
-  #https://wiki.nixos.org/wiki/Polkit
-  security.polkit.enable = true;
-
   xdg.portal = {
     enable = true;
     extraPortals = [ 
@@ -201,8 +201,6 @@
     pulse.enable = true;
   };
 
-  #programs.zsh.enable = true;
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.${vars.user.name} = {
     isNormalUser = true;
@@ -225,6 +223,9 @@
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
+    ###### Nix ########
+    nix-tree #browse store paths dependencies interactively
+    ###### Nix ########
     zathura #might use in the future for sheet music (requires some additional touchscreen gesture tweaking)
     kdePackages.okular #pdf viewer
     ##############
@@ -249,7 +250,6 @@
     mpv #media player
     vlc
     audacious #music player
-    puddletag #mp3tag but better?
     discord
     signal-desktop #messaging
     proton-vpn
@@ -272,10 +272,8 @@
     ##### VISUAL ######
     neo #the matrix, cmatrix alternative (but better)
     fireplace
-    ##### VISUAL ######
-    ##### for fun ######
     nms #sneakers movie decryption
-    ##### for fun ######
+    ##### VISUAL ######
     #networkmanagerapplet #fallback network settings
     libnotify
     exiftool #view file metadata
@@ -306,7 +304,6 @@
     terminal-typeracer #play typeracer when the internet is out
     spotify
     teams-for-linux
-    polkit_gnome
     xeyes #troubleshoot xwayland
     unzip
     powertop #power draw statistics > https://youtu.be/GG4RzUBoLFs
@@ -314,12 +311,8 @@
     nvtop #graphics card task monitor
     gnome-firmware #frontend for fwupd
     ############### SOFTWARE (tools) #########################
+    #Note! Recovery tools are in recovery.nix
     dupeguru #GUI duplicate file finder
-    gparted-full
-    smartmontools #smartctl etc.
-    #gsmartcontrol = recovery.nix
-    qdirstat #gui disk usage analyzer, similar to Wiztree
-    qdiskinfo #disk health visualizer/CrystalDiskInfo alternative
     constrict #video compressor
     freefilesync
     ####### ISO ########
